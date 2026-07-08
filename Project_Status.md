@@ -1,6 +1,6 @@
 # PayClarity: Project Status
 
-*My internal build log and prioritization notes. Recruiter-facing summary is in the [README](../README.md#build-status).*
+*My internal build log and prioritization notes. Recruiter-facing summary is in the [README]([../README.md#build-status](https://github.com/kdeepshikhalearning06-cmd/PayClarity/blob/main/README.md)).*
 
 *Last updated: 08 July 2026*
 
