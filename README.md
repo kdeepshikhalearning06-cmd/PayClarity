@@ -2,7 +2,7 @@
 
 **An AI Compliance Copilot for the EU Pay Transparency Directive: not a dashboard, not a calculator, a guided workflow.**
 
-> **Status: In active build.** Core screens (landing through Country Setup) are shipped; the data workflow (upload through report generation) is next. See [Build Status](#build-status) below, or [PROJECT_STATUS.md](./docs/PROJECT_STATUS.md) for the detailed build log.
+> **Status: In active build.** Core screens (landing through Country Setup) are shipped; the data workflow (upload through report generation) is next. See [Build Status](#build-status) below, or [PROJECT_STATUS.md](https://github.com/kdeepshikhalearning06-cmd/PayClarity/blob/main/Project_Status.md) for the detailed build log.
 
 ---
 
