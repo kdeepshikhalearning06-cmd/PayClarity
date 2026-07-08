@@ -89,7 +89,7 @@ A scoped, non-calculation version of the country-compliance idea is documented a
 - ⚠️ AI Copilot: placeholder screen live
 - ⚠️ Settings: placeholder screen live
 
-*(Last updated: 08 July 2026. Full build log and prioritization notes in [docs/PROJECT_STATUS.md]([./docs/PROJECT_STATUS.md](https://github.com/kdeepshikhalearning06-cmd/PayClarity/blob/main/Project_Status.md)).)*
+*(Last updated: 08 July 2026. Full build log and prioritization notes in [docs/PROJECT_STATUS.md](https://github.com/kdeepshikhalearning06-cmd/PayClarity/blob/main/Project_Status.md).*
 
 ## Design direction
 
