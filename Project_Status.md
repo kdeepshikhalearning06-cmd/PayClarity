@@ -1,169 +1,167 @@
 # PayClarity: Project Status
 
-*My internal build log and prioritization notes. Recruiter-facing summary is in the [README](https://github.com/kdeepshikhalearning06-cmd/PayClarity/blob/main/README.md)).*
+My internal build log and prioritization notes. Recruiter-facing summary is in the README.
 
-*Last updated: 08 July 2026*
-
----
+Last updated: 12 July 2026
 
 ## Where I'm at
 
-I've evolved this from a simple dashboard idea into a proper enterprise SaaS workflow. Discovery and product definition are basically done; what's left is building the actual functional screens.
+This has gone from a well-designed shell to an actual end-to-end functional MVP. The full compliance workflow, from CSV upload to report generation, is built and working. Human-in-the-loop AI review, audit trail, and AI Copilot are also implemented.
+
+I'm no longer in the wireframe stage or even the "core loop partially working" stage. I'm at enterprise MVP maturity, with the remaining gaps being operational polish, not core product features.
 
 | Area | Estimate |
 |---|---|
 | Discovery & PM thinking | 95% |
-| Product definition | 90% |
-| UX architecture | 75% |
-| Functional prototype | 45-50% |
-| Portfolio readiness | 70-75% |
+| Product definition | 95% |
+| UX architecture | 90% |
+| Functional prototype | 85-90% |
+| Portfolio readiness | 90%+ |
 
-*(My own rough estimates for tracking progress, not a formal scoring system.)*
-
-If I stopped today, I'd still have a decent case study. Finishing the workflow screens is what gets it there.
-
----
+(My own rough estimates for tracking progress, not a formal scoring system.)
 
 ## Phase 1: Product Discovery ✅ Done
 
 **Problem validation**
 - Mapped the impact of the EU Pay Transparency Directive
-- Validated that HR teams struggle with: pay gap calculations, documentation requirements, legal interpretation, audit preparation, human review workflows
+- Validated that HR teams struggle with pay gap calculations, documentation requirements, legal interpretation, audit preparation, and human review workflows
 
 **Customer discovery**
 - Built and launched a customer discovery survey
-- Collecting responses from HR professionals
-- Key signal I got back: *"We want to know what the law actually requires in our country."*
-- This is my strongest insight so far. It's what turned into the [Country Compliance Intelligence roadmap section](../PayClarity_PRD_Updated.md#12-future-roadmap--country-compliance-intelligence-v15--v2) in the PRD.
+- Collected responses from HR professionals
+- Strongest signal: "We want to know what the law actually requires in our country." This became the Country Compliance Intelligence roadmap item in the PRD
 
 ## Phase 2: Strategy & Positioning ✅ Done
 
-**Positioning:** PayClarity = AI Compliance Copilot for HR teams. Not payroll software, not an HRIS, not compensation software. Workflow software for EU pay transparency compliance.
+Positioning: PayClarity = AI Compliance Copilot for HR teams. Not payroll software, not an HRIS, not compensation software. Workflow software for EU pay transparency compliance.
 
-**Target customer:** HR teams, People Operations, compensation teams, mid-market and enterprise companies with EU employees.
+Target customer: HR teams, People Operations, and compensation teams at mid-market and enterprise companies with EU employees.
 
-**Core value proposition:** Import payroll data, AI identifies issues, HR reviews findings, generate regulator-ready reports.
+Core value proposition: import payroll data, AI identifies issues, HR reviews findings, generate a regulator-ready report.
 
 ## Phase 3: Product Definition ✅ Done
 
-**PRD complete:** problem statement, user personas, workflow, feature definitions, success metrics, MVP scope.
+PRD complete: problem statement, user personas, workflow, feature definitions, success metrics, MVP scope.
 
-**Current workflow (10 steps, as reflected in my live IA, expanded from the PRD's 7-step core spec):**
+## Phase 4: Core Build ✅ Done
 
-1. Country Setup
-2. Upload Data
-3. Data Validation
-4. Data Review
-5. AI Job Grouping
-6. Gap Analysis
-7. AI Explanations
-8. Human Review
-9. Report Generation
-10. Audit Trail
+### Authentication & Entry Layer
+- Landing page, sign up, login, demo workspace, trial flow
+- Onboarding flow, company creation, country selection
+- Known issue: demo identity ("Anna") leaks into real onboarding, need to fix
 
-## Phase 4: UI Foundation ⚠️ Mostly done
+### Workspace Foundation
+- Dashboard, sidebar navigation, breadcrumbs, search bar
+- Workspace shell, assessment context banner
+- Company-centric information architecture (moved from Country → Report to Company → Assessment → Countries covered, which is the correct enterprise model)
 
-**Public product**
-- ✅ Landing Page
-- ✅ Sign Up
-- ✅ Login
-- ✅ Onboarding
+### Data Layer
+- Data Sources Library, Employee Library
+- CSV upload, CSV preview, replace/archive files, employee records
 
-**Workspace foundation**
-- ✅ Dashboard
-- ✅ Sidebar Navigation
-- ✅ Top Navigation
-- ✅ Reports List
-- ✅ Create Report Modal
-- ✅ Country Setup
+### Compliance Workflow (the core of the product)
+1. ✅ Upload Data
+2. ✅ Data Validation
+3. ✅ Data Review
+4. ✅ AI Job Grouping
+5. ✅ Gap Analysis
+6. ✅ AI Explanations
+7. ✅ Human Review
+8. ✅ Generate Report
 
-**Placeholder pages (designed empty states, not blank screens)**
-- ⚠️ Employees
-- ⚠️ Audit Trail
-- ⚠️ AI Copilot
-- ⚠️ Settings
+Most portfolio projects stop at a dashboard. This is an actual working workflow, end to end.
 
----
+### Human-in-the-Loop AI Layer
+- AI grouping recommendations with confidence scores
+- Explainability and objective factors
+- Human approvals, escalations, full auditability
 
-## Screen-by-screen status
+This is the strongest PM story in the project.
 
-| Screen | Status |
+### Compliance Layer
+- Compliance library, country detail pages, reporting thresholds
+- Legal mappings, directive timelines, workflow-to-law mapping
+- Countries covered: Germany, Netherlands, Sweden, Denmark, Finland
+
+### Auditability Layer
+- Audit trail: human actions, AI actions, workflow stage history, exports
+
+### Reporting Layer
+- Generate report, executive summary, category findings
+- Compliance flags, recommendations
+- PDF/CSV export placeholders
+
+### Intelligence Layer
+- AI Copilot with suggested prompts, source references, confidence indicators, workflow citations
+
+### Executive Layer
+- Executive dashboard, risk overview, reporting obligations
+- Country risks, readiness score, historical trends
+
+### Historical Analysis Layer
+- Assessment history, year-over-year comparison, benchmarking, trend analysis
+
+### Administration Layer
+- Settings page: company, compliance, team, security tabs
+- Known issue: profile and settings overlap, need to separate
+
+## Status vs. a real SaaS product
+
+| Layer | Status |
 |---|---|
-| Landing Page | ✅ |
-| Sign Up | ✅ |
-| Login | ✅ |
-| Onboarding | ✅ |
-| Dashboard | ✅ |
-| Reports List | ✅ |
-| Create Report | ✅ |
-| Country Setup | ✅ |
-| Upload Data | ⚠️ Partial |
-| Data Validation | ❌ |
-| Data Review Spreadsheet | ❌ |
-| AI Job Grouping | ❌ |
-| Gap Analysis | ❌ |
-| AI Explanations | ❌ |
-| Human Review | ❌ |
-| Report Preview | ❌ |
-| Report Details | ❌ |
-| Employee Library | ❌ |
-| Data Sources Library | ❌ |
-| Audit Trail | ⚠️ Placeholder |
-| AI Copilot | ⚠️ Placeholder |
-| Settings | ⚠️ Placeholder |
+| Authentication | ✅ |
+| Workspace | ✅ |
+| Data import | ✅ |
+| Workflow engine | ✅ |
+| AI features | ✅ |
+| Human review | ✅ |
+| Reporting | ✅ |
+| Compliance knowledge | ✅ |
+| Auditability | ✅ |
+| Admin settings | ✅ |
+| Analytics | ✅ |
+| Historical trends | ✅ |
+| Collaboration | ⚠️ Partial |
+| Notifications | ❌ |
+| Permissions (RBAC) | ❌ |
+| Product tour | ❌ |
+| Integrations | ⚠️ Mock |
+| Real backend | ❌ |
 
----
+## Startup maturity read
 
-## Biggest gaps right now
+| Stage | Status |
+|---|---|
+| Problem validation | ✅ |
+| MVP definition | ✅ |
+| UX flows | ✅ |
+| Functional prototype | ✅ |
+| High-fidelity prototype | ✅ |
+| Clickable MVP | ✅ |
+| Enterprise MVP | ~85-90% complete |
+| Production SaaS | Not yet |
 
-### 1. Upload Data flow: top priority
-Upload CSV doesn't work correctly yet. Until data can actually flow in, the rest of the workflow feels disconnected. Dashboard and Reports look complete but have nothing real feeding them.
+## What's left
 
-### 2. Data Sources Library
-Missing the connective layer between upload and analysis:
+These are operational maturity features, not core product features. The core PayClarity vision is built. What's left is what makes it feel like software an HR team could adopt on Monday morning and actually run for the next 12 months:
 
-```
-CSV Upload
-   ↓
-Data Sources
-   ↓
-Validation
-   ↓
-Analysis
-```
+1. Review drawer UX
+2. Notifications
+3. RBAC permissions
+4. User profiles (separated from company settings)
+5. Guided onboarding / product tour
+6. Integrations becoming real instead of placeholders
+7. Backend persistence and real authentication
 
-Right now, uploaded data has nowhere to persist or be reviewed. It basically disappears after upload.
+## My build order from here
 
-### 3. Employee Library
-Missing the operational layer: employee records, grouping status, validation state, all in one browsable view.
+1. Fix demo identity leak into onboarding
+2. Review drawer UX
+3. Separate profile from settings
+4. RBAC permissions
+5. Notifications
+6. Product tour
+7. Real integrations
+8. Backend persistence
 
-### 4. Core workflow screens
-These are what make the product feel real instead of a well-designed shell:
-
-- Data Validation
-- Data Review
-- AI Grouping
-- Gap Analysis
-- AI Explanations
-- Human Review
-- Report Preview
-
----
-
-## My build order
-
-1. Fix Upload CSV
-2. Data Sources Library
-3. Employee Library
-4. Data Validation
-5. Data Review
-6. AI Grouping
-7. Gap Analysis
-8. AI Explanations
-9. Human Review
-10. Report Preview
-11. Audit Trail (full, not placeholder)
-12. AI Copilot (full, not placeholder)
-13. Country Intelligence Layer *(V1.5, see PRD Section 12; roadmap only, not part of the core build path)*
-
-Logic: everything through step 10 (Report Preview) is what proves the core value prop: data in, defensible report out. Audit Trail and AI Copilot are real features but layer on top of a working core loop rather than gating it. Country Intelligence sits last on purpose, matching its PRD status as a V1.5 roadmap item, not an MVP requirement.
+Country Compliance Intelligence stays scoped to V1.5/V2, roadmap only, not part of this build path.
