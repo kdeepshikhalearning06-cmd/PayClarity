@@ -1,7 +1,7 @@
 # PayClarity — AI Pay Transparency Copilot for HR Teams
-**Portfolio project — Product Requirements Document (Complete Draft, v1.1)**
+**Portfolio project — Product Requirements Document (v1.2)**
 
-**Positioning:** Not a "pay equity checker" (a feature). A copilot that walks HR through the *entire* Pay Transparency Directive workflow — import, detect, explain, flag for human review, draft documentation, report, and maintain an audit trail. This is a workflow platform story, not a dashboard story.
+**Positioning:** Not a "pay equity checker" (a feature). A copilot that walks HR through the *entire* Pay Transparency Directive workflow — import, detect, explain, flag for human review, draft documentation, report, and maintain an audit trail. What started as a linear workflow spec has since grown into a persistent enterprise workspace (see Section 13). This is a workflow platform story, not a dashboard story.
 
 ---
 
@@ -20,6 +20,8 @@ Most mid-market HR teams (100–1,000 employees) have compensation *data* but la
 **Working problem statement:**
 > Mid-market HR teams in the EU can see that pay gaps exist in their data, but they lack an affordable, fast way to determine which gaps are objectively justified and generate documentation that would satisfy an employee, works council, or regulator.
 
+**The sharper framing that emerged during build (see Section 14):** compliance itself is not the hardest problem here. Preparing evidence HR can actually defend, months later, to an auditor or a works council, is. PayClarity isn't designed to tell companies whether they're compliant — it helps them build the evidence, documentation, and confidence required to demonstrate compliance.
+
 ---
 
 ## 2. Why Now (Market Signal)
@@ -27,7 +29,7 @@ Most mid-market HR teams (100–1,000 employees) have compensation *data* but la
 - The EU transposition deadline (7 June 2026) has passed; only a handful of states (Slovakia, Italy, Lithuania, Malta) met it. Germany, Netherlands, and France have missed it. Sweden has paused implementation and called for renegotiation. Netherlands/Denmark are targeting January 2027.
 - The European Commission has refused to extend the deadline — employers can't simply wait for local law to finalize.
 - Employers with 250+ staff must report annually from 2027 using 2026 pay data — data prep needs to start now, regardless of national timeline delays.
-- AI adoption in HR is concentrated in recruiting (54%); compensation & benefits AI adoption is only 22% — a clear white space.
+- AI adoption in HR is concentrated in recruiting (54%); compensation & benefits AI adoption is only 22% — a clear white space. While recruiting has moved onto modern integrated SaaS, rewards teams are still largely running on offline spreadsheets.
 
 ---
 
@@ -38,6 +40,7 @@ Most mid-market HR teams (100–1,000 employees) have compensation *data* but la
 - Uses a modern-ish HRIS (Personio, HiBob) + spreadsheets; no pay equity tooling
 - Enough headcount to genuinely care about reporting thresholds, but not enough process maturity to have solved this already
 - Realistic buying process (not enterprise procurement); anxious about works council questions
+- In her own words: *"I don't need another analytics dashboard. I need confidence that I can explain our pay decisions."*
 
 **What Anna is actually thinking (grounded in practitioner research, not guesses):**
 - *"I've never had to build proof that our pay is fair before — I just knew it probably was."* The burden of proof used to sit with the employee; now it sits with the employer.
@@ -45,7 +48,11 @@ Most mid-market HR teams (100–1,000 employees) have compensation *data* but la
 - *"I'm already stretched across five things — this can't become a full-time project."*
 - *"I want zero gaps, not just 'legally under 5%.'"*
 
-**Why one persona, not two:** designing for two customer types at MVP stage signals an undecided ICP. A larger-enterprise persona ("Lars," dedicated People Ops lead, payroll integrations, multi-stakeholder buying) is a real segment, but it's a Phase 2 expansion — not the wedge.
+**Explicitly excluded persona — "Lars," Enterprise People Operations Leader at a 10,000+ employee organization**
+
+Enterprise organizations already have sophisticated compensation platforms and specialized teams. Lars's challenges involve complex global governance and integrations, not the core workflow PayClarity was built to solve. Supporting Lars would meaningfully increase product complexity without improving the first version of the product.
+
+**Why one persona, not two:** designing for two customer types at MVP stage signals an undecided ICP. Lars is a real segment, but he's a Phase 2 expansion, not the wedge. This customer segment (200–1,000 employees) experiences increasing regulatory pressure but often lacks dedicated compensation specialists, which makes workflow support far more valuable to them than advanced analytics.
 
 ---
 
@@ -58,15 +65,17 @@ Most mid-market HR teams (100–1,000 employees) have compensation *data* but la
 - Pay gap detection (company-wide + per job category), mean/median/quartile views
 - AI-drafted, objective-factors-only explanations for flagged gaps, with confidence tags
 - A compiled report with a transparent Compliance Readiness Score and audit trail
+- A persistent workspace (Dashboard, Workflow, AI Copilot, Reports & Audit Trail) rather than a single-run form — see Section 13
 
 **Explicitly out of scope (a feature, not a gap):**
-- ❌ Payroll system integrations — adds scope with no portfolio-narrative value at this stage
-- ❌ Country-by-country legal compliance calculation — implementation is fragmented and shifting across all 27 states; claiming precision here would be dishonest *(see Section 12 for the scoped, non-calculation version of this idea being considered for V1.5)*
-- ❌ Legal determination of whether a gap is lawful — always a human/legal-counsel decision
-- ❌ Automatic salary adjustment recommendations — too much liability, too little trust-earning value at MVP stage
-- ❌ Multi-country reporting in a single run — one country per report for the MVP
+- ❌ Payroll system integrations — direct integrations with payroll and HR systems add engineering complexity before validating the core workflow. Currently mocked in the build.
+- ❌ Country-by-country legal compliance calculation — each EU member state implements the directive differently; automated legal localization in V1 increases scope and claiming precision here would be dishonest *(see Section 12 for the scoped, non-calculation version of this idea being considered for V1.5)*
+- ❌ Legal determination of whether a gap is lawful — always a human/legal-counsel decision. PayClarity organizes explanation paths but intentionally avoids declaring firm compliance, which belongs to regulators.
+- ❌ Automatic salary adjustment recommendations — the platform identifies pay gaps and documents evidence, it does not recommend active salary modifications. Too much liability, too little trust-earning value at MVP stage.
+- ❌ Multi-country reporting in a single run — one country per report for the MVP. Supporting multiple legal frameworks simultaneously would dilute development focus.
+- ❌ RBAC / granular permissions, notifications, guided onboarding, real backend persistence — built as frontend-complete but not yet productionized; see Section 15.
 
-This boundary is the strongest product-judgment signal in the project: deliberate reduction of AI overreach and legal risk, not a resourcing shortcut.
+This boundary is the strongest product-judgment signal in the project: deliberate reduction of AI overreach and legal risk, not a resourcing shortcut. Every excluded feature was evaluated against one question: *does this help the first customer complete their compliance workflow faster and with greater trust?*
 
 ---
 
@@ -74,11 +83,14 @@ This boundary is the strongest product-judgment signal in the project: deliberat
 
 1. Country & currency setup
 2. Upload salary data *(own file, or "try with sample data")*
-3. Review & edit data *(new explicit checkpoint before AI touches anything)*
+3. Review & edit data *(explicit checkpoint before AI touches anything)*
 4. AI groups job categories
 5. Calculate pay gaps
 6. AI drafts explanations
-7. Compile report & readiness score
+7. Human review
+8. Compile report & readiness score
+
+This is the core linear process, designed to solve one reporting task end to end. As covered in Section 13, this workflow now lives inside a persistent workspace rather than standing alone as a single-use form.
 
 ---
 
@@ -141,18 +153,19 @@ This boundary is the strongest product-judgment signal in the project: deliberat
 - Anna sees the uploaded data as an editable spreadsheet-style table, not a locked preview.
 - She can: edit any cell directly, add a new row, delete a row, add a custom column, or bulk-fix a flagged issue (e.g. fill in a missing job level for 12 people at once).
 - The data quality check re-runs live as she edits.
-- **Nothing moves to Step 4 until Anna explicitly confirms the data** — deliberate checkpoint, since everything downstream inherits any uncorrected error here.
+- **Nothing moves to Step 4 until Anna explicitly confirms the data** — deliberate checkpoint, since everything downstream inherits any uncorrected error here. Corrupted input corrupts downstream audits: this friction is intentional, prioritizing accuracy over speed.
 
 ### Step 4 — AI groups job categories
 
-**What the AI receives:** Job Title, Department, Job Level/Grade, and any recommended/custom field marked "AI should consider this." **Does NOT receive gender or salary** — grouping happens blind to the thing being measured, so groupings can't unconsciously bend toward a convenient answer.
+**What the AI receives:** Job Title, Department, Job Level/Grade, and any recommended/custom field marked "AI should consider this." **Does NOT receive gender or salary** — grouping happens blind to the thing being measured, so groupings can't unconsciously bend toward a convenient answer, and the model can't learn historical pay inequalities from the data it's classifying on.
 
 **AI instructions (draft spec):**
 > "Group these employees into categories of 'work of equal value,' using only these four factors from the EU's official job evaluation framework: skills required, responsibility level, effort, and working conditions. Do not group by job title alone. For each group, write one plain-language sentence explaining which factors justified the grouping. If a person doesn't clearly fit any group with confidence, place them in an 'ungrouped' set rather than forcing a match."
 
 **Output shown to Anna:**
 - Proposed groups with member count and one-line reasoning
-- Controls: merge, split, move a person, rename
+- Controls: accept, edit, merge, split, move a person, reject, rename
+- Confidence sorting: lower-confidence categories (e.g. "Marketing IC," "Data & Analytics," "People Operations") are automatically routed to manual review rather than silently accepted
 - Nothing calculates a gap until Anna clicks "Confirm groupings"
 
 **Edge cases:**
@@ -160,6 +173,7 @@ This boundary is the strongest product-judgment signal in the project: deliberat
 - **One-person groups** → visually distinct from real comparable groups, since no gap can be calculated
 - **Conflicting signals** (same title, very different responsibility notes) → surfaced as a flag for Anna, not silently resolved
 - **Honest limitation:** "equal value" is a genuinely contested judgment even among human compensation experts — the tool makes AI reasoning visible and keeps a human in the loop, rather than claiming to solve job classification outright.
+- **Trade-off, stated plainly:** trust over convenience. The model occasionally produces imperfect groupings, but the resulting categories are significantly easier to defend during audits.
 
 ### Step 5 — Calculate pay gaps
 
@@ -172,6 +186,7 @@ Two separate calculations, not one:
 
 **B. Per-job-group numbers** (using Step 4's groups):
 - Mean/median gap *within* each equal-value group — this is what actually triggers the 5% rule
+- Categories that exceed the 5% threshold are automatically flagged for joint assessment risk and prioritized for investigation, largest and least-explainable anomalies first
 
 **Formulas (plain language):**
 - Mean gap % = (avg male pay − avg female pay) ÷ avg male pay × 100
@@ -181,10 +196,13 @@ Two separate calculations, not one:
 
 **"Who counts" rule (decided now, not left ambiguous):** include every employee on payroll as of a chosen snapshot date, FTE-adjusted for part-timers; exclude external contractors and agency staff.
 
+**Sequencing rule:** gap analysis only runs after a verified, human-approved mapping of job groups has been locked in Step 4. Numbers are never calculated against an unconfirmed grouping.
+
 **Edge cases:**
 - **Single-gender group** → cannot calculate a gap at all; shown as "Cannot calculate — only one gender represented," never as a misleading 0%
 - **Mean/median disagree significantly** → flagged with "check for outliers"
 - **Zero variable pay in a group** → skip the bonus-gap line rather than showing a meaningless 0%
+- **Design philosophy:** the objective isn't to eliminate every pay difference, it's to identify which differences require evidence.
 
 ### Step 6 — AI drafts explanations
 
@@ -193,9 +211,18 @@ Two separate calculations, not one:
 **AI instructions (draft spec):**
 > "For this job group, draft a plain-language explanation for the pay gap using only objective factors present in the data — tenure, job level, certifications, prior experience. Never use gender as a justification. If the data does not support a clear objective explanation, say so explicitly rather than inventing one. Tag your explanation with one of: 'Strong objective explanation,' 'Partial — recommend human review,' or 'No objective explanation found.'"
 
-**Non-negotiable framing:** every explanation is a draft for Anna and legal/HR to review — never presented as a final legal conclusion.
+**Non-negotiable framing:** every explanation is a draft for Anna and legal/HR to review — never presented as a final legal conclusion. The AI acts exclusively as an automation assistant to formulate text; it is explicitly restricted from rendering legal conclusions or compliance verdicts.
 
-### Step 7 — Compile report & readiness score
+**Trade-off, stated plainly:** the product intentionally sacrifices fully automated completion in exchange for structural accountability and audit defensibility. The goal of AI here is not to replace judgment, it's to eliminate the blank page.
+
+### Step 7 — Human review
+
+- Every AI-generated grouping and explanation routes through an explicit approval step before it can enter a final report.
+- Anna (or a reviewer) can approve, edit, or escalate any AI output.
+- Status is tracked per item: Pending, Approved, Escalated — protecting the reporting pipeline from silent errors.
+- No AI draft enters a final audit report without conscious human sign-off. This is the accountability layer that turns "an AI tool produced this" into "HR reviewed and approved this."
+
+### Step 8 — Compile report & readiness score
 
 **Report structure:**
 1. **Cover/summary** — company name (or anonymized placeholder), country, reporting period, snapshot date
@@ -213,9 +240,11 @@ Two separate calculations, not one:
 - Documentation completeness (20%) — whether a report has been generated and reviewed
 
 - **Guardrail:** this is an internal *readiness heuristic*, not a legal compliance certification — stated explicitly next to the score. Given fragmented implementation across all 5 target countries, a score implying cross-country legal equivalence would be actively misleading.
-- **Design principle:** each component dragging the score down links to the specific action that improves it (e.g. "12 employees missing job level → fix in Step 3") — the score functions as a checklist, not just a grade.
+- **Design principle:** each component dragging the score down links to the specific action that improves it (e.g. "12 employees missing job level → fix in Step 3") — the score functions as a checklist, not just a grade. The score feels less "magical" as a trade-off, but the logic behind it is fully transparent.
 
 **Audit trail:** every edit — overriding an AI grouping, resolving a data issue, regenerating the report — is timestamped and logged automatically. This turns "we ran an AI tool once" into "we have a documented process," which is the actual evidence a company would need if a pay decision were ever questioned.
+
+**Export:** the final output is a complete evidence package: PDF reports, CSV logs, and a full historic audit trail, not a single static file.
 
 ---
 
@@ -240,18 +269,22 @@ Two separate calculations, not one:
 | 11 | Must | see both mean and median pay gaps | I can tell if one outlier is skewing the picture |
 | 12 | Must | see a company-wide quartile view | I can spot structural patterns beyond individual job groups |
 | 13 | Must | see groups too small to calculate reliably flagged, not scored | I don't act on statistically meaningless numbers |
-| **AI Explanations** | | | |
+| **AI Explanations & Human Review** | | | |
 | 14 | Must | get a plain-language draft explanation for each flagged gap | I'm not starting from a blank page |
 | 15 | Must | see a confidence tag on every explanation | I know which ones need real scrutiny before I trust them |
 | 16 | Must | have the AI admit when it can't find an objective explanation | I'm never given false reassurance |
+| 17 | Must | approve, edit, or escalate any AI-generated output before it's final | accountability for what enters the report always sits with a human |
 | **Reporting & Compliance Readiness** | | | |
-| 17 | Must | get one downloadable report combining every finding | I can share it with leadership or a works council directly |
-| 18 | Must | see a compliance readiness score with a visible formula | I understand exactly what's driving the number |
-| 19 | Should | have each low-scoring factor link to its specific fix | I know exactly what to do next, not just how bad things look |
-| 20 | Should | have an audit trail of every edit and override | I have documentation if my process is ever questioned |
+| 18 | Must | get one downloadable report combining every finding | I can share it with leadership or a works council directly |
+| 19 | Must | see a compliance readiness score with a visible formula | I understand exactly what's driving the number |
+| 20 | Should | have each low-scoring factor link to its specific fix | I know exactly what to do next, not just how bad things look |
+| 21 | Should | have an audit trail of every edit and override | I have documentation if my process is ever questioned |
+| **Ongoing Workspace** | | | |
+| 22 | Should | return to a persistent dashboard instead of starting over each time | I can manage compliance as an ongoing process, not a once-a-year scramble |
+| 23 | Should | ask a copilot questions about my findings or a specific grouping | I get direct answers instead of having to re-read the whole report |
 | **Portfolio Demo Experience** | | | |
-| 21 | Must | (as a recruiter) try the product in one click with sample data | I can evaluate it without preparing a dataset myself |
-| 22 | Must | (as a recruiter) clearly see which data is real vs. demo | I trust what I'm looking at |
+| 24 | Must | (as a recruiter) try the product in one click with sample data | I can evaluate it without preparing a dataset myself |
+| 25 | Must | (as a recruiter) clearly see which data is real vs. demo | I trust what I'm looking at |
 
 ## 8. Success Metrics
 
@@ -259,19 +292,25 @@ Two separate calculations, not one:
 
 | Metric | What it measures | Why it matters |
 |---|---|---|
-| Reports fully completed (North Star) | Reports where all flags are resolved or explicitly acknowledged | Proxy for actual readiness achieved, not just tool usage |
-| Funnel completion rate | % of uploads that reach a finished report | Reveals where people get stuck or give up |
-| AI grouping trust | % of AI job groups accepted without edit | Direct measure of grouping accuracy |
-| AI explanation usefulness | Spread of confidence tags across explanations | Shows if the AI is genuinely useful or just recognizing its limits |
-| Time-to-readiness | Time from upload to compiled report | The core value prop is speed vs. a manual audit — this proves it |
+| Completed Compliance Assessments (North Star) | Number of assessments successfully completed and submitted | A workflow product creates value only when users reach the final report |
+| Workflow Completion Rate | % of assessments that progress from upload to final report generation | Reveals where people get stuck or give up |
+| Workflow Drop-Off Analysis | Where users abandon the flow (Upload Data, AI Job Grouping, Generate Report) | Pinpoints the specific friction point to fix next |
+| AI Grouping Acceptance Rate | % of AI-generated job categories approved without edits | Measures trust in the AI system directly |
+| Explanation Approval Rate | % of AI explanations approved by HR reviewers as-is | Measures documentation quality |
+| Time to First Actionable Insight | Time from upload to the first identified compliance risk | The core value prop is speed vs. a manual audit — this proves it |
+| Time to Compliance Readiness | Average time from salary upload to readiness score generation | Goal: reduce manual prep time significantly vs. spreadsheet workflows |
+| Post-Submission Correction Rate | % of submitted reports later flagged or corrected | Ensures speed and completion never come at the cost of compliance accuracy |
+| Feature Engagement | Interactions with AI Job Grouping, Generate Report, Dashboard | Shows which parts of the workspace actually get used post-launch |
 
 **Track 2 — measuring the portfolio demo itself**
 
 | Metric | What it measures | Why it matters |
 |---|---|---|
-| Demo completion rate | % of visitors who click "Try Sample Data" and reach the final report | Tests whether the demo itself holds attention end-to-end |
+| Demo Completion Rate | % of visitors who click "Try Sample Data" and reach the final report | Tests whether the demo itself holds attention end-to-end |
 | Time-to-first-value | Seconds from click to first meaningful output | Recruiters won't wait — this has to be fast |
 | Interview readiness | Your ability to explain each trade-off's reasoning | Likely a direct interview question in itself |
+
+**Guiding principle:** success isn't the number of dashboards viewed. It's the number of organizations that move from uncertainty to readiness, and the trust they place in the process to get there.
 
 ## 9. Sources Used to Ground This Design
 - EIGE "EU-wide guidelines on gender-neutral job evaluation and classification" toolkit (European Commission + European Institute for Gender Equality, published 26 March 2026) — official methodology and templates, source of the 4-factor framework
@@ -279,14 +318,20 @@ Two separate calculations, not one:
 - Justly's free public Gender & Ethnicity Pay Gap Calculator (Google Sheets) — real example of raw-data-to-dashboard spreadsheet structure
 - Tellent (VP of People, Marieke Drees) — practitioner perspective on cross-country comparability and burden-of-proof shift
 - Salary.com 2026 Pay Practices Report — HR confidence-vs-employee-perception gap data
+- HR practitioner discussions — recurring concerns around evidence gathering, manual reporting, and audit preparation, which directly shaped the "explanation gap" framing in Section 1
+- Review of existing HR platforms and current compensation workflows, to identify where AI-assisted compliance tooling was genuinely missing
 
 ---
 
 ## 10. Next Steps
 - [x] Formal user stories + success metrics
 - [x] Future roadmap documented (Section 12 — Country Compliance Intelligence, V1.5/V2)
-- [ ] Data model / technical design (schema for employee records, groups, flags, report)
-- [ ] Build working prototype with real AI calls
+- [x] Core compliance workflow built end to end, upload through report generation
+- [x] Human-in-the-loop AI review, Audit Trail, AI Copilot built
+- [x] Persistent workspace shipped (Dashboard, Workflow, AI Copilot, Reports & Audit Trail)
+- [ ] RBAC, notifications, guided onboarding
+- [ ] Real backend persistence and auth
+- [ ] Payroll/HRIS integrations move from mocked to real
 - [ ] Portfolio case study write-up
 
 
@@ -303,7 +348,7 @@ Instead of a permanent free tier, the MVP offers a **14-day free trial** alongsi
 ### Free Trial (14 Days)
 
 **Included**
-- Full access to the complete seven-step workflow
+- Full access to the complete workflow (upload through report generation and human review)
 - Unlimited reports using the built-in sample dataset
 - One report using the customer's own uploaded CSV
 - AI-powered job categorization
@@ -391,7 +436,7 @@ This idea sits close to a boundary this PRD already drew in Section 4: *"Country
 
 1. **Narrowed to the two countries already in the ICP** (Germany, Netherlands) — not a claim of coverage across all 5 target markets or all 27 EU states.
 2. **Framed as a snapshot/checklist, not a legal determination** — carries the same "not a legal conclusion" disclaimer already used elsewhere in this PRD for AI-drafted explanations.
-3. **Sequenced after the core workflow**, so it doesn't pull build time away from the seven-step loop that actually proves the product.
+3. **Sequenced after the core workflow**, so it doesn't pull build time away from the loop that actually proves the product.
 
 ### V1.5 — Country Compliance Snapshot
 
@@ -419,8 +464,68 @@ This idea sits close to a boundary this PRD already drew in Section 4: *"Country
 
 | Phase | What it is |
 |---|---|
-| V1 | Compliance workflow platform — the seven-step core loop |
+| V1 | Compliance workflow platform — the core loop, now shipped end to end |
 | V1.5 | Country intelligence layer — Germany + Netherlands snapshot, mocked data |
 | V2 | Regulatory intelligence platform — full RAG, all member states, live updates |
 
 This progression — workflow first, then narrow contextual intelligence, then a full retrieval system — is itself the product argument: features earn their place once the core workflow is proven, not before.
+
+---
+
+## 13. Product Evolution — From Workflow to Enterprise Workspace
+
+The original spec (Sections 5–6) treated PayClarity as a single linear process: seven steps, one report out. During build, that assumption broke.
+
+**The insight:** a real product needs more than a workflow, it needs a home. HR teams don't run a pay transparency assessment once and close the tab. They manage parallel reporting cycles, revisit prior analyses, collaborate with teammates, and need to maintain an audit history across years, not just within one session.
+
+That insight took the product from ~7 screens to a live structure of roughly 20, organized around four persistent areas rather than one form:
+
+| Area | What it does |
+|---|---|
+| **Dashboard** | Daily overview of audit milestones and action plans; a continuously updated compliance readiness view instead of a once-a-year report; surfaces pending actions and recent activity so decisions become institutional knowledge instead of disappearing into spreadsheets and emails |
+| **Workflow** | The guided interface from Section 6, linking raw uploads to audit outcomes — country setup through human review |
+| **AI Copilot** | Generative modules to map positions, draft narratives, and answer direct questions about findings, backed by source references and confidence indicators |
+| **Reports & Audit Trail** | Export evidence dossiers (PDF, CSV), manage baseline data configuration, and browse the full history log of every human and AI action |
+
+**Why this matters as a product decision, not just a build decision:** pay transparency isn't a yearly report, it's a continuous operational process. Treating it as a one-time form would have undersold the actual job-to-be-done. Quick Actions (upload data, start an assessment, generate a report) stay one click away from the dashboard specifically so the workspace doesn't reintroduce the friction the workflow was built to remove.
+
+**Trade-off, stated plainly:** continuous monitoring requires more surface area and more operational discipline to build and maintain than a single-run tool would have. In exchange, it significantly reduces reporting risk and the cost of corrective action, and it's what makes this a credible enterprise SaaS story rather than a calculator with a nice UI.
+
+---
+
+## 14. Retrospective — What Changed While Building This
+
+A few assumptions from the original spec didn't survive contact with research and build:
+
+| Initial assumption | What changed |
+|---|---|
+| PayClarity is a reporting product | Research showed the harder problem isn't generating reports, it's helping HR teams produce evidence they can defend months later |
+| Analytics would be the core product value | The real product challenge turned out to be trust, explainability, and human accountability, not dashboards |
+| AI should automate as much as possible | The strongest design decisions came from deciding where AI should stop and a human should take over, not from maximizing automation |
+| Multiple countries and payroll integrations should be in from day one | Narrowing to one persona and one workflow produced a more focused, more honest product than trying to cover everyone up front |
+
+**The throughline:** compliance software isn't judged by how impressive it looks, it's judged by whether people can rely on it. Every major decision in this PRD — blind AI grouping, tagged confidence on explanations, a human checkpoint before AI touches anything, a transparent (not "magic") readiness score — follows the same rule: when trust and convenience conflict, trust wins. The most valuable lesson from building this was that compliance products succeed not by replacing judgment, but by making judgment easier to defend.
+
+---
+
+## 15. Current Build Status
+
+As of this update, PayClarity is a functional MVP, not a wireframe or clickable prototype. Full build log lives in [`PROJECT_STATUS.md`](./PROJECT_STATUS.md); summary here:
+
+**Shipped:**
+- Full authentication and workspace shell (landing, signup, login, onboarding, dashboard)
+- Data layer (Data Sources Library, Employee Library, CSV upload/preview)
+- The complete 8-step compliance workflow (Section 6), upload through human review and report generation
+- Audit Trail, AI Copilot, and Executive Dashboard, all full builds rather than placeholders
+- Compliance Library covering all 5 target countries
+
+**Known gaps (operational maturity, not core product features):**
+- RBAC / permissions
+- Notifications
+- Guided onboarding / product tour
+- Real backend persistence and authentication (currently frontend-complete)
+- Payroll/HRIS integrations (currently mocked, per the Section 4 scope cut)
+- A known bug where the demo identity ("Anna") leaks into real onboarding, fix in progress
+- Settings and Profile currently overlap and need separating
+
+This is the honest state of the build: the core product vision from Sections 5–8 and the workspace model in Section 13 are real and working. What's left is what makes it feel like software an HR team could adopt on a Monday morning and keep running for the next twelve months.
