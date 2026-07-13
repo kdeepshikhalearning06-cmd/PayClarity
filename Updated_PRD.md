@@ -394,6 +394,9 @@ Everything in Growth plus:
 - Dedicated Customer Success Manager
 - Enterprise-grade security
 - SLA support
+- Bring Your Own AI Key (BYOK) for AI-drafted explanations only — see note below
+
+**A scoped note on BYOK:** some Enterprise buyers already have an approved AI vendor (OpenAI, Anthropic, Google) and prefer inference billed to their own account, both for cost visibility and to fit existing procurement. PayClarity supports this only for **Step 6 (AI-Drafted Explanations)**. **AI Job Grouping (Step 4) always runs on PayClarity-managed inference**, since that step is what carries the bias-blind guarantee — grouping never seeing gender or salary — and that guarantee has to stay enforced on PayClarity's side regardless of who's paying for the tokens. BYOK reduces PayClarity's inference cost and gives large customers billing control; it does not reduce PayClarity's responsibility for the audit trail, prompt scoping, or the confidence-tagging logic, all of which stay identical regardless of provider. Not part of MVP scope — see Section 12 for sequencing.
 
 ### Portfolio Demo Strategy
 
@@ -459,6 +462,7 @@ This idea sits close to a boundary this PRD already drew in Section 4: *"Country
 - Expansion to all 27 member states as implementation stabilizes.
 - Change tracking as national transposition laws update.
 - Jurisdiction comparison view for multi-country employers.
+- Enterprise BYOK for AI-drafted explanations (Section 11) — customer-supplied OpenAI/Anthropic/Google key for Step 6 only, with AI Job Grouping remaining PayClarity-managed to preserve the bias-blind guarantee. Held for V2 rather than V1.5 because credential storage, per-provider prompt tuning, and connection testing are real scope, not a checkbox, and the core workflow should ship first.
 
 ### Roadmap sequencing (product story)
 
